@@ -2,6 +2,8 @@
 
 **Un rival automático para jugar en solitario a Guerra del Anillo.** Tú llevas a los Pueblos Libres; el Ojo lleva a la Sombra: tira sus dados, guarda sus cartas, lee el mapa, decide y mueve.
 
+**[Jugar en el navegador](https://gviya.github.io/ojo-bot/)**, sin instalar nada.
+
 ![El mapa de la aplicación al empezar una partida](docs/img/mapa.jpg)
 
 Proyecto de [gviya](https://github.com/gviya), hecho con ayuda de IA (Claude) y basado en [Queller Bot](https://boardgamegeek.com/filepage/141333/queller-bot-solo-play), de Quitch. No es oficial y no se vende: es una herramienta gratuita hecha por afición. En [Licencia y créditos](#licencia-y-créditos) está qué viene de cada sitio.
@@ -30,7 +32,9 @@ Se puede usar con el teclado y con un lector de pantalla, en el ordenador, en un
 
 ### Ponerla en marcha
 
-Es una página web de un solo archivo, sin servidor ni conexión. Para generarla necesitas [Node.js](https://nodejs.org/) 24 o posterior:
+Lo más rápido es [abrirla en el navegador](https://gviya.github.io/ojo-bot/). Las partidas se guardan en ese navegador y no se envían a ningún sitio.
+
+Es una página web de un solo archivo, así que también puedes generarla y usarla sin conexión. Necesitas [Node.js](https://nodejs.org/) 24 o posterior:
 
 ```text
 git clone https://github.com/gviya/ojo-bot.git

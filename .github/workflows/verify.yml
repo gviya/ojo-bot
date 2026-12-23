@@ -46,3 +46,33 @@ jobs:
       - run: npm run smoke # boots the built page in Chromium and plays a turn; fails on any page error
       - run: npm run a11y # the keyboard, live-region, colour-scheme, scroll-chaining and touch checks the audit left manual
         if: ${{ !cancelled() && steps.build.outcome == 'success' }} # a smoke failure never hides an accessibility one
+  pages: # the playable demo, published only from main and only when everything above has passed
+    name: Publish the demo
+    needs: [verify, browser]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write # deploy-pages publishes the site
+      id-token: write # and proves that this run may do so
+    concurrency:
+      group: pages # one publication at a time, and a newer push waits for the one that is running
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: mkdir _site && cp index.html _site/ # the site is the one page the build writes
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy

@@ -53,10 +53,11 @@ La página se abre directamente desde el disco, así que lleva su propio `<!doct
 
 ## Integración continua
 
-El flujo `Verify` (`.github/workflows/verify.yml`) se ejecuta en cada envío a `main` y en cada pull request, en dos trabajos:
+El flujo `Verify` (`.github/workflows/verify.yml`) se ejecuta en cada envío a `main` y en cada pull request, en dos trabajos; en `main`, un tercero publica la demo:
 
 - **Lint, test, build**: `npm run lint`, `npm run coverage`, `npm run build`, `npm run coverage:check` y una ejecución de partidas aleatorias con una semilla que cambia cada vez, que se ejecuta aunque falle un paso anterior. `npm run coverage:check` compara los totales de todo `src` (líneas, sentencias, funciones y ramas) con el mínimo de `.c8rc.json`. Sube un mínimo cuando suba la cobertura; bájalo solo con un motivo en el commit. Los módulos que solo se ejecutan en un navegador (`main.js`, `ui/boot.js`, `ui/wire.js`, `ui/tooltip.js`, `modals/framework.js`) cuentan como no cubiertos: deja las conexiones con el DOM en ellos y la lógica pura donde lleguen las pruebas de Node.
 - **Browser tests**: instala el Chromium de Playwright, construye y después ejecuta `smoke.js` y `a11y.js`; el segundo se ejecuta también cuando falla el primero, para que un fallo no oculte otro.
+- **Publish the demo**: solo en un envío a `main` y solo si los dos anteriores han pasado; genera `index.html` y lo publica en <https://gviya.github.io/ojo-bot/> con GitHub Pages (en los ajustes del repositorio, la fuente de Pages es «GitHub Actions»).
 
 `reader.js` y `shot.js` no se ejecutan nunca en la integración continua.
 
