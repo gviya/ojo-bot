@@ -173,6 +173,7 @@ export const DISCARD_GUARD = 10; // at most this many discards in one hand-limit
 export const SHADOW_VP_TO_WIN = 10;
 export const FP_VP_TO_WIN = 4;
 export const CORRUPTION_TO_WIN = 12;
+export const MORDOR_STEPS = 5; // moves from the start of the Mordor Track to the Crack of Doom
 // The range of each number on the board tracker (keyed by its path under state.board), and of any other count.
 export const STEP_LIMITS = {
   shadowVP: [0, 10],
@@ -181,6 +182,7 @@ export const STEP_LIMITS = {
   rings: [0, 3],
   "fs.progress": [0, 12],
   "fs.companions": [0, 7],
+  "fs.mordorStep": [0, MORDOR_STEPS],
   nazgul: [0, 8],
   "nations.sauron": [0, 3],
   "nations.isengard": [0, 3],

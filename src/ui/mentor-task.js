@@ -409,7 +409,7 @@ const revealedHTML = (task, memory) =>
           )) +
       doneHTML(task, memory),
   );
-function movedSteps(task, memory) {
+function movedSteps(task) {
   const dieToHunt = "Pon el dado que has usado en la Casilla de Búsqueda.";
   if (!state.board.fs.mordor)
     return [
@@ -420,9 +420,9 @@ function movedSteps(task, memory) {
     task.stop
       ? "La loseta tiene el icono de Parada: la figura no avanza."
       : "Avanza la figura una casilla en el Marcador de Mordor (paso " +
-        Math.min(mentor.MORDOR_STEPS, memory.mordorStep + 1) +
+        Math.min(engine.MORDOR_STEPS, state.board.fs.mordorStep + 1) +
         " de " +
-        mentor.MORDOR_STEPS +
+        engine.MORDOR_STEPS +
         ").",
     task.reveal
       ? "Gira la Ficha de Avance al lado «Descubierta»: tendrás que ocultarte antes de seguir."
@@ -439,7 +439,7 @@ function movedHTML(task, memory) {
     title,
     "Avanzar la Comunidad",
     (task.successes ? "" : "<p>" + rollsText(task) + "</p>") +
-      listHTML(movedSteps(task, memory)) +
+      listHTML(movedSteps(task)) +
       actionsHTML(doneButton()),
   );
 }

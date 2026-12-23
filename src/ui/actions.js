@@ -5,6 +5,7 @@ import { followCompany, mentorOn, tellTurns } from "../mentor/index.js";
 import * as engine from "../game.js";
 import { showErrBar, showStorageNotice } from "./boot.js";
 import { STORAGE_KEY, UNDO_DEPTH } from "./constants.js";
+import { endingLine } from "./ending.js";
 import { gameHTML, render } from "./render.js";
 import { history, restoreState, setNews, state } from "./session.js";
 import { storageSet } from "./storage.js";
@@ -42,12 +43,15 @@ export function act(fn, info) {
   const game = state;
   try {
     const before = game?.map ? engine.boardFacts(game) : null;
+    const wasOver = game && engine.gameOver(game);
     fn();
     // the tracker and the mentor follow the board copy (engine/follow.js), as long as it is still the same game
     if (before && state === game) {
       engine.followMap(state, before);
       followCompany(state, before);
     }
+    const over = game && state === game && engine.gameOver(state);
+    if (over && !wasOver) engine.log(state, endingLine(over));
     setNews(
       (state?.log ?? []).filter((entry) => entry.news && !logged.has(entry)),
     );

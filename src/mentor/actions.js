@@ -13,6 +13,7 @@ import {
   log,
   notePlay,
   revealFellowship,
+  stepInMordor,
 } from "../engine/index.js";
 import { fpDiceWords } from "../engine/fp-dice.js";
 import {
@@ -41,7 +42,7 @@ import {
 import { settleOutcome } from "./outcome.js";
 import { spendRing } from "./ring.js";
 import { currentLesson } from "./story.js";
-import { MENTOR, MORDOR_STEPS, SIDE, openMemory, rollFPDice } from "./state.js";
+import { MENTOR, SIDE, openMemory, rollFPDice } from "./state.js";
 import { OPTION, STAGE, TILE_LIMITS, newTask } from "./task.js";
 
 const FP_DICE_LIMIT = 6;
@@ -215,13 +216,13 @@ function settleMove(state, memory, task, region) {
   const fs = state.board.fs;
   memory.fellowshipActed = true;
   if (fs.mordor) {
-    if (!task.stop)
-      memory.mordorStep = Math.min(MORDOR_STEPS, memory.mordorStep + 1);
     if (task.reveal) fs.revealed = true;
-    log(
-      state,
-      "La Comunidad está en el paso " + memory.mordorStep + " de Mordor.",
-    );
+    if (task.stop)
+      log(
+        state,
+        "La Comunidad se queda en el paso " + fs.mordorStep + " de Mordor.",
+      );
+    else stepInMordor(state);
   } else if (task.reveal) {
     // without the region these are the player's to put right in the tracker
     if (!region)
@@ -328,9 +329,8 @@ function swapSide(state, memory) {
   memory.side = memory.side === SIDE.FP ? SIDE.SHADOW : SIDE.FP;
 }
 // Entering Mordor (Phase 2), when the app does not know where the figure is; with the map, the page's own button does it.
-function enterMordor(state, memory) {
+function enterMordor(state) {
   entersMordor(state);
-  memory.mordorStep = 0;
 }
 // Declaring in a City or Stronghold of the player's (Phase 2), when the app does not know where the figure is: the counter
 // goes to 0 and 1 Corruption is healed. With the map the player says the region, and the engine does the rest.
@@ -355,11 +355,6 @@ function mordorIdle(state, memory) {
   changeCorruption(state, 1);
   log(state, "La Comunidad no se ha movido en Mordor: +1 de Corrupción.");
 }
-// Whether the Fellowship has reached the Crack of Doom with the Ring's bearers still themselves: the player wins.
-export const ringDestroyed = (state, memory) =>
-  state.board.fs.mordor &&
-  memory.mordorStep >= MORDOR_STEPS &&
-  state.board.corruption < CORRUPTION_TO_WIN;
 export const MENTOR_ACTIONS = {
   next: nextLesson,
   back: previousLesson,

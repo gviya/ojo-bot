@@ -43,6 +43,7 @@ function restoreFocus(root, { key, wasAnswer, inModal }) {
   // once the Fellowship has moved, its button gives way to the bot's Hunt (ui/fellowship.js)
   const fallbacks = () => [
     key === '[data-turn="move"]' ? find("#h-search") : null,
+    find("#h-ending"),
     find(".prompt, .result"),
     find("#main"),
   ];

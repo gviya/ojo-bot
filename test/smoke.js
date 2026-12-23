@@ -529,6 +529,47 @@ async function exerciseBlockedByCard(page) {
     );
   for (let i = 0; i < 3; i++) await page.click(SEL.UNDO);
 }
+// 12 Corruption on the tracker ends the game: nothing goes on with it, and one step back takes it on again.
+async function checkEnding(page) {
+  const found = await page.evaluate(() => {
+    const { OJOUI: ui, OJO: engine } = window;
+    const goesOn = () =>
+      window.document.querySelectorAll("[data-phase], .prompt").length;
+    const before = ui.state.board.corruption;
+    const could = goesOn();
+    ui.act(() => {
+      ui.state.board.corruption = engine.CORRUPTION_TO_WIN;
+    });
+    const over = {
+      title: window.document.querySelector("#h-ending")?.textContent,
+      left: goesOn(),
+      told: window.document.querySelector("#live").textContent,
+    };
+    window.document.querySelector("[data-new-game]").click();
+    const asks = !!window.document.querySelector(
+      "#modal [role=dialog], #modal h2",
+    );
+    return { before, could, over, asks };
+  });
+  await page.keyboard.press("Escape");
+  await axeCheck(page, "a game that is over");
+  await page.click("#undoBtn");
+  const back = await page.evaluate(() => ({
+    corruption: window.OJOUI.state.board.corruption,
+    over: !!window.document.querySelector("#h-ending"),
+  }));
+  console.log("ending:", JSON.stringify(found), JSON.stringify(back));
+  if (
+    !found.could ||
+    found.over.left ||
+    !/La Sombra gana/.test(found.over.title) ||
+    !/Fin de la partida/.test(found.over.told) ||
+    !found.asks ||
+    back.over ||
+    back.corruption !== found.before
+  )
+    debugFailures.push("12 Corruption does not end the game, or Undo not that");
+}
 // Tracker off + dice on → the minimal tracker shows Companions and Rings.
 async function checkMinimalTracker(page) {
   await page.evaluate(() => {
@@ -1170,6 +1211,7 @@ async function checkDesktopGame() {
   await exerciseTrackerTriggers(page);
   await exerciseTableCardsDiceUndoAndModals(page);
   await exerciseBlockedByCard(page);
+  await checkEnding(page);
   await checkMinimalTracker(page);
   await checkDebugLogExport(page);
   const actionsBefore = await checkFailedActionAndUncaughtError(page);

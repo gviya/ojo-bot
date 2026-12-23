@@ -205,6 +205,14 @@ function press(state, tag) {
     answerWalk(state);
     return true;
   }
+  if (engine.gameOver(state)) {
+    ok(
+      fakeWindow.mentorHTML() === "" &&
+        fakeWindow.gameHTML().includes("La partida ha terminado"),
+      tag + " a game somebody has won is over",
+    );
+    return false;
+  }
   const html = fakeWindow.mentorHTML();
   const suspect = html.match(SUSPECT);
   ok(!suspect, tag + " the panel writes " + suspect?.[0]);
@@ -1004,23 +1012,24 @@ function checkMordor() {
   step("0");
   step("eye");
   ok(
-    state.mentor.mordorStep === 2 && state.board.corruption === 3,
+    state.board.fs.mordorStep === 2 && state.board.corruption === 3,
     "an Eye in Mordor counts every die in the Hunt Box, the player's too",
   );
   step("0", "stop");
-  ok(state.mentor.mordorStep === 2, "the Stop icon keeps the figure still");
+  ok(state.board.fs.mordorStep === 2, "the Stop icon keeps the figure still");
   step("-2");
   ok(state.board.corruption === 1, "a negative tile heals");
-  state.mentor.mordorStep = 4;
+  state.board.fs.mordorStep = 4;
   step("1");
   ui.setState(state);
   ok(
-    fakeWindow.mentorHTML().includes("¡Has destruido el Anillo!"),
-    "the fifth step destroys the Ring",
+    fakeWindow.gameHTML().includes("ha destruido el Anillo") &&
+      fakeWindow.mentorHTML() === "",
+    "the fifth step destroys the Ring and the mentor has nothing more to say",
   );
   state.board.corruption = 12;
   ok(
-    !fakeWindow.mentorHTML().includes("¡Has destruido el Anillo!"),
+    fakeWindow.gameHTML().includes("La Sombra gana la partida"),
     "not with 12 Corruption",
   );
 }

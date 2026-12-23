@@ -227,11 +227,13 @@ function scoreGroupHTML() {
     true,
   );
 }
-function fellowshipNow({ mordor, revealed, progress, companions }) {
+function fellowshipNow({ mordor, mordorStep, revealed, progress, companions }) {
   const where = mordor ? "En Mordor" : revealed ? "Descubierta" : "Oculta";
   return (
     where +
-    (mordor ? "" : ", Avance " + progress) +
+    (mordor
+      ? ", paso " + mordorStep + " de " + engine.MORDOR_STEPS
+      : ", Avance " + progress) +
     ", " +
     (companions === 1 ? "1 Compañero" : companions + " Compañeros")
   );
@@ -266,6 +268,9 @@ const fellowshipGroupHTML = () =>
       trackerNumber("fs.companions", "Compañeros en la Comunidad") +
       trackerCheckbox("fs.revealed", "Descubierta") +
       trackerCheckbox("fs.mordor", "En el Marcador de Mordor") +
+      (state.board.fs.mordor
+        ? trackerNumber("fs.mordorStep", "Pasos dados por Mordor")
+        : "") +
       figureRowsHTML() +
       trackerCheckbox("fs.guideGollum", "Gollum es el Guía"),
   );

@@ -260,4 +260,6 @@ Calculado por `test/contrast.js` a partir de los valores de las variables; `node
 
 ## Registro de cambios
 
+- 2026-12-23, después de la versión 1, el final de la partida (`ui/ending.js`): cuando alguien gana, el panel central lo dice con un encabezado que recibe el foco si el botón pulsado ha desaparecido (2.4.3), y la línea «Fin de la partida» del registro se anuncia en la región dinámica (4.1.3). «Avanza una casilla», en Mordor, es un botón nativo como los demás. `test/smoke.js` pasa axe-core por esa pantalla.
+
 - 2026-12-23, versión 1: la primera versión publicada. Todas las filas describen esta versión; las parejas de colores del apéndice las calcula `test/contrast.js`, y `test/smoke.js` y `test/a11y.js` pasan sin incumplimientos.

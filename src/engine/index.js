@@ -28,6 +28,7 @@ export {
   BASE_ACTION_DICE,
   STARTING_COMPANIONS,
   STEP_LIMITS,
+  MORDOR_STEPS,
   DEFAULT_STEP_LIMIT,
   SHADOW_VP_TO_WIN,
   FP_VP_TO_WIN,
@@ -52,6 +53,7 @@ export {
   minionsAvailable,
   activateFPNations,
   victory,
+  gameOver,
 } from "./board.js";
 export {
   LEVEL,
@@ -188,6 +190,7 @@ export {
   mayEnterMordor,
   mayReroll,
   movedByCard,
+  stepInMordor,
   revealFellowship,
   revealPlaces,
   searchAgain,

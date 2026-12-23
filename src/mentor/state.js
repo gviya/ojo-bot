@@ -22,7 +22,6 @@ export const mentorOn = ({ settings }) =>
   settings.mentor !== MENTOR.OFF && settings.dice && settings.tracker;
 export const SIDE = { FP: "fp", SHADOW: "shadow" };
 const FP_RINGS = 3;
-export const MORDOR_STEPS = 5; // moves from the start of the Mordor Track to the Crack of Doom
 
 // What the mentor knows about one turn.
 const newTurnMemory = (turn) => ({
@@ -48,7 +47,6 @@ const newMemory = (turn) => ({
   lesson: { key: "", index: 0 },
   seen: {}, // lesson group or concept id → the turn it was finished in
   rings: FP_RINGS, // the player's unused Elven Rings
-  mordorStep: 0,
   company: newCompany(), // where each Companion is (mentor/company.js)
   guide: FIRST_GUIDE, // the Guide's id; empty while the player has to choose another
   askCompany: false, // the player is saying where everybody is
@@ -121,7 +119,6 @@ export function cleanMemory(saved, turn) {
     for (const [id, seenTurn] of Object.entries(saved.seen))
       if (/^\w+$/.test(id)) memory.seen[id] = clamp(seenTurn, 99);
   memory.rings = clamp(saved.rings, FP_RINGS);
-  memory.mordorStep = clamp(saved.mordorStep, MORDOR_STEPS);
   memory.company = cleanCompany(saved.company);
   memory.guide = cleanGuide(saved.guide);
   memory.askCompany = saved.askCompany === true;

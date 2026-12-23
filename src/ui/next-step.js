@@ -441,6 +441,7 @@ const DEEDS = {
   },
   again: () => engine.searchAgain(state),
   byCard: () => engine.movedByCard(state),
+  step: () => engine.stepInMordor(state),
   hide: () => engine.hideFellowship(state),
   reveal: (region) => engine.revealFellowship(state, region || null),
   declare: (region) => engine.declareFellowship(state, region),

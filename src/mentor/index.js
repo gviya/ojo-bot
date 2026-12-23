@@ -2,7 +2,6 @@
 export { FP_FACE_NAME } from "../engine/fp-dice.js";
 export {
   MENTOR,
-  MORDOR_STEPS,
   SIDE,
   diceLeft,
   mentorMemory,
@@ -45,6 +44,6 @@ export {
   waitsFor,
 } from "./story.js";
 export { OUTCOMES } from "./outcome.js";
-export { MENTOR_ACTIONS, mentorAct, ringDestroyed } from "./actions.js";
+export { MENTOR_ACTIONS, mentorAct } from "./actions.js";
 export { mapWatch } from "./map.js";
 export { companionBack, followCompany, taskChoices } from "./on-map.js";

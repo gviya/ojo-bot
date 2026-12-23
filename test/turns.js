@@ -5,6 +5,7 @@ import {
   OJO,
   OJO_UI,
   REGIONS,
+  gameHTML,
   nextStepHTML,
   turnAct,
 } from "./load.js";
@@ -562,6 +563,56 @@ function checkMordor() {
   const html = card(state);
   expectText("a tile with no roll", html, "Un paso por Mordor");
   expectText("the Eye counts every die in the box", html, "un Ojo hace 3");
+  expectText("where it stands", html, "paso 0 de 5");
+  press(state, "step");
+  expectEq("a step", state.board.fs.mordorStep, 1);
+  const stepped = card(state);
+  expectText("the step taken", stepped, "está en el paso 1 de 5");
+  expectEq("one for each tile", stepped.includes('data-turn="step"'), false);
+}
+// Once somebody has won the page says so and nothing on it goes on with the game.
+function checkEnding() {
+  const page = (change) => {
+    const state = game({ hunt: 2 });
+    state.phase = PHASE.P5;
+    change(state);
+    OJO_UI.setState(state);
+    return gameHTML();
+  };
+  const goesOn = /data-(phase|turn|ans|mentor)=/;
+  const ends = [
+    ["Corruption", ({ board }) => (board.corruption = 12), "La Sombra gana"],
+    [
+      "the Shadow's points",
+      (state) => {
+        state.board.shadowVP = 10;
+        state.phase = PHASE.P6;
+      },
+      "La Sombra gana",
+    ],
+    [
+      "the Free Peoples' points",
+      (state) => {
+        state.board.fpVP = 4;
+        state.phase = PHASE.P6;
+      },
+      "Los Pueblos Libres ganan",
+    ],
+    [
+      "the Ring",
+      ({ board }) => Object.assign(board.fs, { mordor: true, mordorStep: 5 }),
+      "ha destruido el Anillo",
+    ],
+  ];
+  for (const [what, change, words] of ends) {
+    const html = page(change);
+    expectText(what + " ends the game", html, "La partida ha terminado");
+    expectText(what + ": who wins", html, words);
+    expectEq(what + ": nothing goes on", goesOn.test(html), false);
+  }
+  const html = page(({ board }) => (board.shadowVP = 10));
+  expectText("points before Phase 6 only warn", html, "La Sombra ganaría");
+  expectEq("and the game goes on", goesOn.test(html), true);
 }
 
 // ---- The tracker follows the map
@@ -678,6 +729,7 @@ checkRerolls();
 checkCrebain();
 checkDeclaring();
 checkMordor();
+checkEnding();
 checkFollowing();
 checkCompanions();
 checkSaves();

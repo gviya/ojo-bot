@@ -68,6 +68,7 @@ const newFellowship = () => ({
   progress: 0,
   revealed: false,
   mordor: false,
+  mordorStep: 0, // moves made on the Mordor Track
   inFPSettlement: true,
   inStrongholdOrSea: true,
   atStart: true,
@@ -302,6 +303,9 @@ export function migrate(save) {
     save.turns.faces ??= null;
     save.turns.die ??= null;
   }
+  // the steps in Mordor were the mentor's to count before the tracker had them
+  if (save.board?.fs)
+    save.board.fs.mordorStep ??= Number(save.mentor?.mordorStep) || 0;
   save.mentor = cleanMemory(save.mentor, save.turn);
   if (save.board?.nations) migrateNations(save.board.nations);
   if (save.board?.chars) migrateMinions(save.board.chars);

@@ -290,7 +290,8 @@ function checkTurns(turns) {
   }
   for (const key of ["target", "hits", "eye"])
     search[key] = integer(search[key], EYE_LIMIT, "turns.search." + key);
-  for (const key of ["open", "byCard"]) search[key] = search[key] === true;
+  for (const key of ["open", "byCard", "stepped"])
+    search[key] = search[key] === true;
 }
 function checkLog(log) {
   check(Array.isArray(log), "log");

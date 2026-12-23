@@ -6,6 +6,8 @@ import {
   FP_STANCE,
   FP_VP_TO_WIN,
   MINION_STATUS,
+  MORDOR_STEPS,
+  PHASE,
   SHADOW_FACTIONS,
   SHADOW_NATIONS,
   SHADOW_VP_TO_WIN,
@@ -44,15 +46,21 @@ export function activateFPNations(state) {
   for (const nation of turned) state.board.nations[nation] = FP_STANCE.ACTIVE;
   return turned;
 }
-// Who has won, from the numbers on the tracker (rulebook, Winning the Game): Corruption 12 ends the game at once; the
-// Victory Points count only in the Victory Check at the end of the turn, the Shadow's first. Destroying the Ring is not
-// on the tracker. Returns {winner: "shadow" | "fp", why, now} or null.
+// Who has won, from what the tracker says (rulebook, Winning the Game): Corruption 12 ends the game at once, and so does
+// the Ring in the Crack of Doom with less; the Victory Points count only in the Victory Check at the end of the turn, the
+// Shadow's first. Returns {winner: "shadow" | "fp", why, now} or null.
 export function victory(state) {
-  const { corruption, shadowVP, fpVP } = state.board;
+  const { corruption, shadowVP, fpVP, fs } = state.board;
   if (corruption >= CORRUPTION_TO_WIN)
     return {
       winner: "shadow",
       why: corruption + " puntos de Corrupción",
+      now: true,
+    };
+  if (fs.mordor && fs.mordorStep >= MORDOR_STEPS)
+    return {
+      winner: "fp",
+      why: "el Anillo se ha destruido en la Grieta del Destino",
       now: true,
     };
   if (shadowVP >= SHADOW_VP_TO_WIN)
@@ -68,6 +76,12 @@ export function victory(state) {
       now: false,
     };
   return null;
+}
+// The victory that has ended the game, or null while it goes on. It is read off the tracker each time and never saved, so
+// a number put right, or Undo, takes the game back to where it was.
+export function gameOver(state) {
+  const result = state.settings.tracker ? victory(state) : null;
+  return result && (result.now || state.phase === PHASE.P6) ? result : null;
 }
 // A minion's tracker field holds a MINION_STATUS; only "in play" counts for the dice pool and the card preconditions.
 export function minionInPlay(state, key) {

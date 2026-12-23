@@ -38,6 +38,7 @@ function wireHeader() {
   find("#undoBtn").onclick = undo;
   const newGameBtn = find("#newGameBtn");
   if (newGameBtn) newGameBtn.onclick = askNewGame;
+  onClickEach("[data-new-game]", askNewGame);
   wireLookMenu();
 }
 // The header's Consult menu: its button shows and hides the list; Escape, the focus leaving it (a press elsewhere) or

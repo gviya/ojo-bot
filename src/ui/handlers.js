@@ -164,6 +164,7 @@ function startFrom(id) {
 }
 // Opening Jump changes nothing in the game, so it is not an Undo step (and act's re-render would replace its opener).
 export function onPhase(id) {
+  if (engine.gameOver(state)) return;
   if (id === PHASE_ACTION.JUMP_TO) {
     openModal(MODAL.JUMP);
     return;
@@ -187,6 +188,7 @@ export function onTurn(deed, value) {
 // end of it, as the card's own button does.
 export const mayEndAction = () =>
   !!state &&
+  !engine.gameOver(state) &&
   !mentorOn(state) &&
   !state.battleOpen &&
   !(state.walk && !state.walk.done) &&
@@ -208,6 +210,7 @@ export function onBotMap(data) {
 }
 // «Atacar» in the Map window: the battle picked on the board, and then the Battle page, as the «Batalla» button does.
 export function startBattleOnMap(battle) {
+  if (engine.gameOver(state)) return;
   const begin = () => {
     engine.pressOnMap(state, { bot: "battle", battle });
     startFrom(PHASE_ACTION.BATTLE_1);

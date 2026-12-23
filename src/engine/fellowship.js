@@ -3,7 +3,7 @@
 // box (mentor/actions.js). The tracker (state.board) and the figure on the board copy (state.map) change together, and
 // what the player has to do on the table besides is told as news (engine/log.js).
 import { REGIONS } from "../ref/map.js";
-import { CARD, FP_NATIONS, STEP_LIMITS } from "./constants.js";
+import { CARD, FP_NATIONS, MORDOR_STEPS, STEP_LIMITS } from "./constants.js";
 import {
   REROLLS_MAX,
   crebainOnTable,
@@ -69,6 +69,7 @@ function search(state, turns, hunters) {
     open: !hunters,
     eye: hits,
     byCard: false,
+    stepped: false,
   };
 }
 // On the Mordor Track nobody rolls: a tile is always drawn, and an Eye does as much damage as there are dice in the Hunt
@@ -81,6 +82,7 @@ const searchInMordor = (state, turns) => ({
   open: false,
   eye: state.dice.hunt + turns.inHunt,
   byCard: false,
+  stepped: false,
 });
 const needs = (target) => (target === 6 ? "un 6" : target + " o más");
 function tellSearch(state, { rolls, again, target, hits }) {
@@ -119,6 +121,14 @@ export function advanceFellowship(state, hunters = null) {
   }
   turns.inHunt++;
   notePlay(state, { side: SIDE.FP, what: PLAY.FELLOWSHIP, units: 0 });
+}
+// The figure goes on along the Mordor Track, when the tile drawn has no Stop icon: the last step destroys the Ring.
+export function stepInMordor(state) {
+  const { fs } = state.board;
+  fs.mordorStep = Math.min(MORDOR_STEPS, fs.mordorStep + 1);
+  const search = turnsNow(state)?.search;
+  if (search) search.stepped = true;
+  log(state, "La Comunidad está en el paso " + fs.mordorStep + " de Mordor.");
 }
 // An Event card moved it: its die does not go to the Hunt Box.
 export function movedByCard(state) {
@@ -312,6 +322,7 @@ export function enterMordor(state) {
   // the figure leaves the map's regions, and what the cards ask of them no longer applies
   Object.assign(state.board.fs, {
     mordor: true,
+    mordorStep: 0,
     progress: 0,
     atStart: false,
     inFPSettlement: false,

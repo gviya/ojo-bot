@@ -4592,6 +4592,44 @@ function victoryFollowsTheRulebook() {
     ].join() === "none,shadow end,fp end,shadow now",
     "victory: 10 Shadow VP, then 4 Free Peoples VP, at the end of the turn; 12 Corruption at once",
   );
+  // the Ring in the Crack of Doom wins at once, before the Shadow's points, but not with 12 Corruption
+  Object.assign(state.board.fs, { mordor: true, mordorStep: 4 });
+  const onTheWay = result(10, 0, 11);
+  state.board.fs.mordorStep = 5;
+  ok(
+    [onTheWay, result(10, 0, 11), result(0, 0, 12)].join() ===
+      "shadow end,fp now,shadow now",
+    "victory: the fifth step in Mordor destroys the Ring with less than 12 Corruption",
+  );
+  Object.assign(state.board.fs, { mordor: false, mordorStep: 0 });
+  // when the game is over: the points only in Phase 6, the rest at any time, and never without the tracker
+  const over = (phase, points) => {
+    state.phase = phase;
+    result(...points);
+    return engine.gameOver(state)?.winner ?? "on";
+  };
+  ok(
+    [
+      over(PHASE.P5, [10, 0, 0]),
+      over(PHASE.P6, [10, 0, 0]),
+      over(PHASE.P6, [9, 4, 0]),
+      over(PHASE.P6, [9, 3, 11]),
+      over(PHASE.P5, [0, 0, 12]),
+    ].join() === "on,shadow,fp,on,shadow",
+    "game over: points in Phase 6, Corruption at any time",
+  );
+  state.settings.tracker = false;
+  ok(engine.gameOver(state) === null, "game over: not without the tracker");
+  state.settings.tracker = true;
+  state.phase = PHASE.P5;
+  Object.assign(state.board, { shadowVP: 0, fpVP: 0, corruption: 0 });
+  const steps = JSON.parse(JSON.stringify(state));
+  delete steps.board.fs.mordorStep;
+  steps.mentor = { mordorStep: 3 };
+  ok(
+    engine.migrate(steps).board.fs.mordorStep === 3,
+    "a save whose mentor counted the steps in Mordor keeps them",
+  );
   const old = JSON.parse(JSON.stringify(state));
   delete old.board.fpVP;
   ok(

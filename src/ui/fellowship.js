@@ -86,14 +86,24 @@ function tileHTML({ eye }) {
     "<p>Saca una Loseta de Búsqueda. Su número es el daño; un Ojo hace " +
     eye +
     ". Repártelo entre Corrupción y un Compañero que caiga, después de mirar tus cartas y a tu Guía." +
-    (fs.mordor
-      ? " Si no lleva el icono de Parada, avanza la figura una casilla."
-      : "") +
     '</p><div class="tracker">' +
     damageRow("corruption", "Corrupción", corruption) +
     damageRow("fs.companions", "Compañeros en la Comunidad", fs.companions) +
     "</div>"
   );
+}
+// The step along the Mordor Track, after the damage: with 12 Corruption the last one does not win.
+function stepHTML({ stepped }) {
+  const { mordor, mordorStep } = state.board.fs;
+  if (!mordor) return "";
+  const at = "paso " + mordorStep + " de " + engine.MORDOR_STEPS;
+  return stepped
+    ? "<p>La Comunidad está en el " + at + ".</p>"
+    : "<p>Cuando hayas apuntado el daño, avanza la figura una casilla si la loseta no lleva el icono de Parada. Ahora está en el " +
+        at +
+        '.</p><p class="mapDo">' +
+        turnButton("step", "Avanza una casilla") +
+        "</p>";
 }
 function revealHTML() {
   const { fs } = state.board;
@@ -136,7 +146,7 @@ export function searchHTML() {
         turnButton("again", "Repetir un dado", { small: true }) +
         "</p>"
       : "") +
-    (search.hits ? tileHTML(search) + revealHTML() : "") +
+    (search.hits ? tileHTML(search) + revealHTML() + stepHTML(search) : "") +
     dieHTML(search) +
     "</section>"
   );

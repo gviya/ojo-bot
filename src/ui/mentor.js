@@ -414,12 +414,6 @@ function answeringHTML() {
         : ""),
   );
 }
-const wonHTML = () =>
-  cardHTML(
-    "¡Has destruido el Anillo!",
-    "Fin de la partida",
-    "<p>La Comunidad ha llegado a la Grieta del Destino con menos de 12 de Corrupción. Sauron ha caído y los Pueblos Libres ganan. ¡Enhorabuena!</p>",
-  );
 // What has to be settled about the Companions before going on: where they are, then who is the Guide.
 function companyHTML(memory) {
   if (
@@ -430,7 +424,6 @@ function companyHTML(memory) {
   return mentor.needsGuide(memory) ? guideCardHTML(memory) : "";
 }
 function contentHTML(memory) {
-  if (mentor.ringDestroyed(state, memory)) return wonHTML();
   const battle = mentor.inBattle(state);
   const end = mentor.openingEnd(memory);
   if (end) return openingEndHTML(end);
@@ -451,9 +444,9 @@ function contentHTML(memory) {
   if (step) return openingStepHTML(step);
   return actionPhaseHTML(memory);
 }
-// The panel, or nothing when the game has no mentor. It needs the bot's dice and the board tracker.
+// The panel, or nothing when the game has no mentor or is over (ui/ending.js). It needs the bot's dice and the board tracker.
 export function mentorHTML() {
-  if (state.settings.mentor === MENTOR.OFF) return "";
+  if (state.settings.mentor === MENTOR.OFF || engine.gameOver(state)) return "";
   const body = mentor.mentorOn(state)
     ? contentHTML(mentor.mentorMemory(state))
     : "<p>Para aconsejarte necesito que la aplicación lleve los dados del Ojo y el seguimiento del tablero. Actívalos en Opciones.</p>";

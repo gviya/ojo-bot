@@ -144,7 +144,7 @@ El seguimiento del tablero va detrás (`src/engine/follow.js`): los Puntos de Vi
 
 ### Lo que apuntas tú
 
-En la Fase 5, la tarjeta «Te toca a ti» tiene «¿Qué has hecho?». `src/engine/fellowship.js` y `src/engine/hunt.js` llevan la Comunidad: avanzar, la Tirada de Búsqueda del Ojo con sus repeticiones, el daño, esconderse, declararla y entrar en Mordor. Los demás botones abren la ventana «Mapa» por el formulario que toca. La aplicación rechaza lo que el manual no permite, con el motivo: entrar donde hay un enemigo (es un ataque), pasar de 10 unidades (o de 5 dentro de un Baluarte asediado) o llevar a otra región un Ejército asediado sin atacar.
+En la Fase 5, la tarjeta «Te toca a ti» tiene «¿Qué has hecho?». `src/engine/fellowship.js` y `src/engine/hunt.js` llevan la Comunidad: avanzar, la Tirada de Búsqueda del Ojo con sus repeticiones, el daño, esconderse, declararla, entrar en Mordor y cada paso por su Marcador. Los demás botones abren la ventana «Mapa» por el formulario que toca. La aplicación rechaza lo que el manual no permite, con el motivo: entrar donde hay un enemigo (es un ataque), pasar de 10 unidades (o de 5 dentro de un Baluarte asediado) o llevar a otra región un Ejército asediado sin atacar.
 
 La aplicación cuenta los dados que os quedan (`src/engine/turns.js`), así que sabe a quién le toca y cuándo puede pasar el Ojo. Si le dices qué te ha salido, o los tira ella, eliges el dado con el que actúas y la tarjeta enseña solo lo que ese dado paga (`src/engine/fp-dice.js`). En las batallas del mapa también puede tirar los dados de los dos (`src/engine/battle-roll.js`): un 1 siempre falla y un 6 siempre impacta (manual, página 29).
 

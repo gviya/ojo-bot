@@ -268,6 +268,11 @@
   margin-bottom: 14px;
   max-width: 75ch;
 }
+.ending h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-voice);
+  font-size: 1.6rem;
+}
 /* how to check a question, and the buttons of the step-by-step helpers */
 .howto {
   font-size: 0.92rem;
