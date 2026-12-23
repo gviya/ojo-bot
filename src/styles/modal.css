@@ -1,0 +1,172 @@
+/* modals: the dialog, glossary, rules, flowchart tabs, the Tools menu */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgb(12 14 18 / 46%);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 50;
+  padding: max(4vh, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+}
+/* the page behind an open modal does not scroll */
+.modalOpen {
+  overflow: hidden;
+}
+.modal .box {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--r-xl);
+  max-width: 1100px;
+  width: 100%;
+  max-height: 92vh;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-pop);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.modal .box.narrow {
+  max-width: 720px;
+}
+/* a wide window (the map) takes the whole screen */
+.modal.wide {
+  padding: max(8px, env(safe-area-inset-top, 0px))
+    max(8px, env(safe-area-inset-right, 0px))
+    max(8px, env(safe-area-inset-bottom, 0px))
+    max(8px, env(safe-area-inset-left, 0px));
+}
+.modal.wide .box {
+  max-width: none;
+  height: 100%;
+  max-height: none;
+}
+.modal.wide header {
+  flex-wrap: wrap;
+  padding: 8px 10px 8px 18px;
+}
+/* on a phone the title and Close share the first line, and the window's parts go under them */
+@media (width < 700px) {
+  .modal.wide header {
+    gap: 6px 12px;
+  }
+  .modal.wide header .hb {
+    order: 1;
+  }
+  .modal.wide header .mapTabs {
+    order: 2;
+    flex: 1 0 100%;
+  }
+}
+.modal header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.modal header h2 {
+  font-size: 1.2rem;
+}
+.modal header .hb {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.modal .body {
+  padding: 18px 24px 24px;
+  overflow: auto;
+}
+.modal .body h3 {
+  font-size: 1rem;
+  margin: 16px 0 6px;
+}
+.modal .body h3:first-child {
+  margin-top: 0;
+}
+.gl dt {
+  font-family: var(--font-display);
+  font-weight: 650;
+  margin-top: 2.25em;
+}
+.gl dd {
+  margin: 6px 0 0;
+  white-space: pre-line;
+  max-width: 70ch;
+  line-height: 1.5;
+}
+.gl dt + dd {
+  margin-top: 0.5em;
+}
+.rules ol {
+  padding-left: 0;
+  list-style: none;
+}
+.rules li {
+  margin: 4px 0;
+  max-width: 75ch;
+  display: flex;
+  gap: 10px;
+  line-height: 1.5;
+}
+.rules li + li {
+  margin-top: 0.6em;
+}
+.rules li .n {
+  flex: 0 0 28px;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--muted);
+  text-align: right;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 12px 24px 0;
+}
+.tabs .btn.on {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+  font-weight: 650;
+}
+/* on a phone the tabs are one row that scrolls sideways, so the diagram keeps its height */
+@media (width <=600px) {
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 0 0 auto;
+    padding-bottom: 4px;
+  }
+  .tabs .btn {
+    flex: 0 0 auto;
+  }
+}
+.flowwrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.flowwrap svg {
+  display: block;
+  min-width: 900px;
+}
+.toolmenu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toolmenu .btn {
+  width: 100%;
+  min-height: 48px;
+  justify-content: flex-start;
+  text-align: left;
+}

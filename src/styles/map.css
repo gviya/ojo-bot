@@ -1,0 +1,927 @@
+/* the Map window (modals/map.js): a region, its neighbours, the forms that keep the board and the list of armies */
+.mapPick,
+.mapField {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+.mapPick select,
+.mapField select {
+  min-width: 14em;
+  max-width: 100%;
+}
+.mapRegion {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  margin: 10px 0 16px;
+  background: var(--surface2);
+}
+.mapRegion h3 {
+  margin: 0 0 4px;
+}
+.mapFacts,
+.mapSide,
+.mapHint {
+  color: var(--muted);
+}
+.mapLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.mapTag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 7px;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  font-size: 0.85em;
+}
+.mapTag.shadow {
+  color: var(--bad);
+}
+.mapTag.fp {
+  color: var(--ok);
+}
+.btn.primary .mapTag {
+  color: inherit;
+}
+.mapForm {
+  scroll-margin: 12px;
+}
+.mapError {
+  color: var(--bad);
+  font-weight: 600;
+}
+.mapList {
+  padding-left: 1.2em;
+}
+.mapList li {
+  margin: 0 0 6px;
+}
+.mapPlays section {
+  margin-top: 18px;
+}
+.mapPlays h3 {
+  margin: 0 0 6px;
+}
+.mapPlays h4 {
+  margin: 14px 0 6px;
+}
+.mapPlays li {
+  line-height: 1.6;
+}
+.mapSays {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px var(--r-md) var(--r-md) 4px;
+  background: var(--surface2);
+}
+.mapSays p {
+  margin: 0;
+}
+.mapSaysCheck {
+  color: var(--muted);
+}
+.mapSaysDo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+}
+/* the map's size: two buttons joined in one capsule, over the sea in a corner of the map */
+.mapZoom {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.mapZoom .btn {
+  border-color: transparent;
+  background: transparent;
+}
+.mapZoom .btn:hover:not(:disabled) {
+  background: var(--surface);
+}
+.mapBoard {
+  /* map colours: parchment by day, Mordor by night (the labels carry a halo of the land colour, so they stay readable) */
+  --mapSeaFill: #a4bcb5;
+  --mapDeepInk: #4f7873;
+  --mapShallowFill: #c4d5cc;
+  --mapLandFill: #ecdcb3;
+  --mapStainInk: #8b6a37;
+  --mapStainOpacity: 0.16;
+  --mapAshFill: rgb(92 58 34 / 16%);
+  --mapWoodFill: rgb(104 124 66 / 22%);
+  --mapTreeFill: #9ba664;
+  --mapTreeLine: #4e5730;
+  --mapTreeShade: rgb(52 64 30 / 42%);
+  --mapTreeLight: rgb(246 242 204 / 60%);
+  --mapRiver: #3e6e83;
+  --mapRiverWater: #9cc0cb;
+  --mapRelief: rgb(120 84 44 / 13%);
+  --mapMountLit: #e6d2a6;
+  --mapMountShade: #94704a;
+  --mapPeakLine: #46301b;
+  --mapEdge: #7d6345;
+  --mapCoastLine: #355a55;
+  --mapInk: #5c2110;
+  --mapHalo: #f1e3bf;
+  --mapRealmInk: rgb(96 64 30 / 12%);
+  --mapRealmLine: rgb(96 64 30 / 30%);
+  --mapWaterInk: #1b3431;
+  --mapPencil: #5e4a2c;
+  --mapRipple: rgb(46 79 75 / 34%);
+  --mapSiteFill: #f6ebcd;
+  --mapSiteLine: #3b2a18;
+  --mapSiteDark: #4a3c33;
+  --mapPinInk: #fff;
+  --mapPinEdge: #fffaf0;
+  --mapPaperOpacity: 0.5;
+  --mapNearFill: rgb(255 252 232 / 62%);
+
+  max-height: calc(100vh - var(--mapChrome));
+  max-height: calc(100dvh - var(--mapChrome));
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--mapSeaFill);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 4%);
+  overscroll-behavior: contain;
+}
+:root[data-theme="dark"] .mapBoard {
+  --mapSeaFill: #13252a;
+  --mapDeepInk: #050d12;
+  --mapShallowFill: #1c383c;
+  --mapLandFill: #2b2219;
+  --mapStainInk: #000;
+  --mapStainOpacity: 0.28;
+  --mapAshFill: rgb(0 0 0 / 30%);
+  --mapWoodFill: rgb(90 120 60 / 16%);
+  --mapTreeFill: #485a2f;
+  --mapTreeLine: #1b2211;
+  --mapTreeShade: rgb(0 0 0 / 42%);
+  --mapTreeLight: rgb(205 225 150 / 22%);
+  --mapRiver: #8fbdd1;
+  --mapRiverWater: #3f6f84;
+  --mapRelief: rgb(0 0 0 / 24%);
+  --mapMountLit: #6d5b44;
+  --mapMountShade: #2c2117;
+  --mapPeakLine: #cdb48d;
+  --mapEdge: #9a7f60;
+  --mapCoastLine: #7fa3a0;
+  --mapInk: #f0d2ae;
+  --mapHalo: #2b2219;
+  --mapRealmInk: rgb(230 200 160 / 7%);
+  --mapRealmLine: rgb(230 200 160 / 22%);
+  --mapWaterInk: #bcd6d2;
+  --mapPencil: #b9a079;
+  --mapRipple: rgb(127 163 160 / 32%);
+  --mapSiteFill: #dcc9a2;
+  --mapSiteLine: #1c140d;
+  --mapSiteDark: #120d0a;
+  --mapPinInk: #14110f;
+  --mapPinEdge: #0f0d0b;
+  --mapPaperOpacity: 0.32;
+  --mapNearFill: rgb(255 222 158 / 20%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mapBoard {
+    --mapSeaFill: #13252a;
+    --mapDeepInk: #050d12;
+    --mapShallowFill: #1c383c;
+    --mapLandFill: #2b2219;
+    --mapStainInk: #000;
+    --mapStainOpacity: 0.28;
+    --mapAshFill: rgb(0 0 0 / 30%);
+    --mapWoodFill: rgb(90 120 60 / 16%);
+    --mapTreeFill: #485a2f;
+    --mapTreeLine: #1b2211;
+    --mapTreeShade: rgb(0 0 0 / 42%);
+    --mapTreeLight: rgb(205 225 150 / 22%);
+    --mapRiver: #8fbdd1;
+    --mapRiverWater: #3f6f84;
+    --mapRelief: rgb(0 0 0 / 24%);
+    --mapMountLit: #6d5b44;
+    --mapMountShade: #2c2117;
+    --mapPeakLine: #cdb48d;
+    --mapEdge: #9a7f60;
+    --mapCoastLine: #7fa3a0;
+    --mapInk: #f0d2ae;
+    --mapHalo: #2b2219;
+    --mapRealmInk: rgb(230 200 160 / 7%);
+    --mapRealmLine: rgb(230 200 160 / 22%);
+    --mapWaterInk: #bcd6d2;
+    --mapPencil: #b9a079;
+    --mapRipple: rgb(127 163 160 / 32%);
+    --mapSiteFill: #dcc9a2;
+    --mapSiteLine: #1c140d;
+    --mapSiteDark: #120d0a;
+    --mapPinInk: #14110f;
+    --mapPinEdge: #0f0d0b;
+    --mapPaperOpacity: 0.32;
+    --mapNearFill: rgb(255 222 158 / 20%);
+  }
+}
+.mapSvg {
+  display: block;
+  /* on a phone the names stay readable: the map scrolls sideways instead of shrinking */
+  min-width: 720px;
+  max-width: none;
+  height: auto;
+}
+/* the sea: darker out in the deep west, lighter in the shallows along the coast, with lines along the shore */
+.mapSea {
+  fill: var(--mapSeaFill);
+}
+.mapDeep {
+  fill: url("#mapDeepSea");
+}
+.mapDeepCore {
+  stop-color: var(--mapDeepInk);
+  stop-opacity: 0.45;
+}
+.mapDeepRim {
+  stop-color: var(--mapDeepInk);
+  stop-opacity: 0;
+}
+.mapShallow {
+  fill: none;
+  stroke: var(--mapShallowFill);
+  stroke-width: 18;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.mapLand {
+  fill: var(--mapLandFill);
+  fill-rule: evenodd;
+}
+/* stains of age on the paper */
+.mapStains ellipse {
+  fill: url("#mapStain");
+}
+.mapStainCore {
+  stop-color: var(--mapStainInk);
+  stop-opacity: var(--mapStainOpacity);
+}
+.mapStainRim {
+  stop-color: var(--mapStainInk);
+  stop-opacity: 0;
+}
+.mapCoast {
+  fill: none;
+  stroke: var(--mapCoastLine);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.mapArea {
+  cursor: pointer;
+}
+/* a region is see-through, so the land, the woods and the bands show; its edge lights up when it is pointed at or chosen */
+.mapCell {
+  fill: transparent;
+  stroke: none;
+  stroke-linejoin: round;
+}
+.mapArea.ash .mapCell {
+  fill: var(--mapAshFill);
+}
+.mapArea:hover .mapCell {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.mapArea.on .mapCell {
+  stroke: var(--focus);
+  stroke-width: 4;
+}
+.mapArea:focus {
+  outline: none;
+}
+.mapArea:focus-visible .mapCell {
+  stroke: var(--focus);
+  stroke-width: 5;
+}
+.mapLines,
+.mapMarks {
+  pointer-events: none;
+}
+/* the borders between regions: a fine dashed line in ink */
+.mapBorder {
+  fill: none;
+  stroke: var(--mapEdge);
+  stroke-width: 0.75;
+  stroke-dasharray: 2.4 1.5;
+  stroke-linecap: round;
+}
+/* where two regions that are not neighbours meet, the board's thick toothed line */
+.mapRidge {
+  fill: none;
+  stroke: var(--mapPeakLine);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+/* the shadow of a range on the land around it */
+.mapRelief {
+  fill: none;
+  stroke: var(--mapRelief);
+  stroke-width: 24;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mapRelief.near {
+  stroke-width: 12;
+}
+/* a river as the board draws one: light water between two dark banks */
+.mapRiver {
+  fill: var(--mapRiverWater);
+  stroke: var(--mapRiver);
+  stroke-width: 0.45;
+  stroke-linejoin: round;
+}
+.mapWood {
+  fill: var(--mapWoodFill);
+}
+/* a peak: its lit side, its side in shade, and the ink over its crest; the row behind is drawn finer */
+.mapPeak {
+  fill: var(--mapMountLit);
+}
+.mapPeakShade {
+  fill: var(--mapMountShade);
+}
+.mapPeakInk {
+  fill: none;
+  stroke: var(--mapPeakLine);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mapPeak.back {
+  fill: color-mix(in srgb, var(--mapMountLit) 80%, var(--mapLandFill));
+}
+.mapPeakInk.back {
+  stroke-width: 0.5;
+}
+/* the crowns of the trees in the woods, hills and marsh tufts */
+.mapTree {
+  fill: var(--mapTreeFill);
+  stroke: var(--mapTreeLine);
+  stroke-width: 0.45;
+}
+.mapTreeShade {
+  fill: var(--mapTreeShade);
+}
+.mapTreeLight {
+  fill: var(--mapTreeLight);
+}
+.mapHill,
+.mapHillShade,
+.mapTuft {
+  fill: none;
+  stroke: var(--mapPencil);
+  stroke-width: 0.75;
+  stroke-linecap: round;
+}
+.mapHillShade {
+  opacity: 0.6;
+}
+.mapRippleInk,
+.mapRippleSea {
+  fill: none;
+  stroke-linejoin: round;
+}
+.mapRippleInk {
+  stroke: var(--mapRipple);
+}
+.mapRippleSea {
+  stroke: var(--mapSeaFill);
+}
+.mapRose circle {
+  fill: none;
+  stroke: var(--mapWaterInk);
+  stroke-width: 0.7;
+}
+.mapRoseDark {
+  fill: var(--mapWaterInk);
+}
+.mapRoseLight {
+  fill: var(--mapHalo);
+  stroke: var(--mapWaterInk);
+  stroke-width: 0.5;
+}
+.mapRose text {
+  fill: var(--mapWaterInk);
+  font-family: var(--font-map);
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+/* the paper: grain and darker edges over land and sea */
+.mapPaper {
+  fill: url("#mapGrain");
+  opacity: var(--mapPaperOpacity);
+  mix-blend-mode: multiply;
+}
+.mapAge {
+  fill: url("#mapAge");
+}
+/* a nation's band, inside the edge of its regions, and its colour in the key */
+.mapBand {
+  fill: none;
+  stroke: var(--nation);
+  stroke-width: 7;
+  opacity: 0.45;
+}
+.mapSwatch.n-elves,
+.mapBand.n-elves {
+  --nation: #6fae3a;
+}
+.mapSwatch.n-rohan,
+.mapBand.n-rohan {
+  --nation: #2f8a55;
+}
+.mapSwatch.n-gondor,
+.mapBand.n-gondor {
+  --nation: #2f62a6;
+}
+.mapSwatch.n-north,
+.mapBand.n-north {
+  --nation: #5b8fd0;
+}
+.mapSwatch.n-dwarves,
+.mapBand.n-dwarves {
+  --nation: #8a6d45;
+}
+.mapSwatch.n-isengard,
+.mapBand.n-isengard {
+  --nation: #d1a91f;
+}
+.mapSwatch.n-sauron,
+.mapBand.n-sauron {
+  --nation: #c0392b;
+}
+.mapSwatch.n-se,
+.mapBand.n-se {
+  --nation: #d27a2c;
+}
+.mapSwatch[class*="n-"] {
+  background: var(--nation);
+}
+/* a Settlement's small buildings: light for the Free Peoples and the lands of no nation, dark for the Shadow */
+.mapSite path {
+  fill: var(--mapSiteFill);
+  stroke: var(--mapSiteLine);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.mapSite .door {
+  fill: var(--mapSiteLine);
+  stroke: none;
+}
+.mapSite.s-shadow path {
+  fill: var(--mapSiteDark);
+  stroke: var(--mapSiteLine);
+}
+.mapSite.s-shadow .door {
+  fill: #c0503a;
+}
+.mapLabel {
+  fill: var(--mapInk);
+  font-family: var(--font-map);
+  font-size: 7.5px;
+  font-style: italic;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--mapHalo);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.mapPlace {
+  fill: var(--mapWaterInk);
+  font-family: var(--font-map);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-style: italic;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--mapShallowFill);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.mapRealm {
+  fill: var(--mapRealmInk);
+  stroke: var(--mapRealmLine);
+  stroke-width: 0.5;
+  font-family: var(--font-map);
+  font-size: 26px;
+  letter-spacing: 8px;
+  text-anchor: middle;
+}
+/* the pieces: an army is a pin in its side's colour, with the number of its units */
+.mapToken {
+  filter: drop-shadow(0 1px 1.2px rgb(0 0 0 / 35%));
+}
+.mapToken path,
+.mapToken rect {
+  stroke: var(--mapPinEdge);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.mapToken.s-fp path,
+.mapToken.s-fp rect,
+.mapSwatch.s-fp {
+  fill: var(--side-fp);
+  background: var(--side-fp);
+  border-color: var(--side-fp);
+}
+.mapToken.s-shadow path,
+.mapToken.s-shadow rect,
+.mapSwatch.s-shadow {
+  fill: var(--side-shadow);
+  background: var(--side-shadow);
+  border-color: var(--side-shadow);
+}
+.mapToken.keep rect {
+  stroke-dasharray: 2.5 1.8;
+}
+.mapToken text {
+  fill: var(--mapPinInk);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.mapExtra circle {
+  fill: var(--surface);
+  stroke: var(--line2);
+  stroke-width: 1.2;
+}
+.mapExtra text,
+.mapFs text {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-anchor: middle;
+}
+.mapExtra text {
+  fill: var(--ink);
+  font-size: 9.5px;
+}
+.mapFlag path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.mapFlag.s-fp .cloth {
+  fill: var(--side-fp);
+}
+.mapFlag.s-shadow .cloth {
+  fill: var(--side-shadow);
+}
+.mapFs circle {
+  fill: var(--gold);
+}
+.mapFs text {
+  fill: var(--accent-ink);
+  font-size: 11px;
+}
+.mapKey {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.mapKey summary {
+  min-height: 44px;
+  cursor: pointer;
+  line-height: 44px;
+}
+.mapKeyList {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.mapSwatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--line2);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.mapTrack,
+.mapCards {
+  margin-top: 14px;
+}
+.trackBoxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+.trackBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 90px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface2);
+}
+.trackBox.war {
+  border-width: 2px;
+  border-color: var(--bad);
+}
+.trackBoxName {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.trackToken {
+  padding: 2px 8px;
+  border: 2px solid;
+  border-radius: 999px;
+  color: var(--node-ink);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.trackToken.fp {
+  border-color: var(--nds);
+  background: var(--nd);
+}
+.trackToken.shadow {
+  border-color: var(--nAs);
+  background: var(--nA);
+}
+.trackToken.passive {
+  border-style: dashed;
+}
+.trackRows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.trackDo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mapAdd {
+  margin: 6px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.mapAdd input {
+  flex: 1 1 12em;
+  min-height: 44px;
+}
+.mapTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.modal .body h4.mapAsk {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.mapBarred {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+.mapBarred li + li {
+  margin-top: 8px;
+}
+.mapNear summary {
+  min-height: 44px;
+  cursor: pointer;
+  line-height: 44px;
+}
+/* the whole map on top, as big as the window lets it be seen at once (--mapChrome is what the window's header and the
+   search under the map take); the search and the chosen region under it */
+.modal .body.map {
+  padding: 10px 16px 24px;
+}
+.mapStage {
+  --mapChrome: 158px;
+
+  position: relative;
+  width: min(100%, calc((100vh - var(--mapChrome)) * 1.4513));
+  width: min(100%, calc((100dvh - var(--mapChrome)) * 1.4513));
+  margin: 0 auto;
+}
+.mapPanel {
+  scroll-margin: 10px;
+}
+.mapFind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.mapPanel .mapRegion {
+  display: grid;
+  gap: 4px 28px;
+  margin: 0;
+}
+@media (width >= 760px) {
+  .mapPanel .mapRegion {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+.mapEmpty {
+  flex: 1 1 300px;
+  margin: 4px 0;
+  color: var(--muted);
+}
+/* the window has been opened to note something: what to touch first */
+.mapNext {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.mapActs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+@media (width >= 560px) {
+  .mapActs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.mapAct {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  text-align: left;
+}
+.mapAct span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.mapCounts {
+  margin: 6px 0;
+}
+.mapOf {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+/* a choice between a few things: its question on a line of its own, then a button for each */
+.mapChoice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.mapAskFor {
+  flex: 1 0 100%;
+  font-weight: 600;
+}
+.mapSubmit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mapSubmit .btn {
+  min-height: 44px;
+  white-space: normal;
+}
+.mapSubmit .btn.primary {
+  flex: 1 1 14em;
+}
+/* what has just been noted, and what the rules make follow from it */
+.mapDone,
+.mapNews {
+  margin: 6px 0;
+  padding: 6px 12px;
+  border-left: 4px solid var(--ok);
+  background: var(--surface2);
+}
+.mapNews {
+  margin: 10px 0;
+}
+.mapDone > p:first-child {
+  font-weight: 600;
+}
+.mapDone p,
+.mapNews p {
+  margin: 2px 0;
+}
+.mapDone ul,
+.mapNews ul {
+  margin: 2px 0;
+  padding-left: 1.2em;
+}
+.mapDo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mapChars {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.mapChar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 0;
+}
+/* the regions the open form can pick on the board, and the one picked */
+.mapArea.near .mapCell {
+  fill: var(--mapNearFill);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.mapArea.to .mapCell {
+  fill: color-mix(in srgb, var(--accent) 30%, transparent);
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 6 3;
+}
+/* the table cards: the bot's and yours side by side on a wide screen */
+.mapCardSides {
+  display: grid;
+  gap: 12px;
+}
+@media (width >= 760px) {
+  .mapCardSides {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.mapCardSide {
+  padding: 8px 12px;
+  border: 1px solid var(--line2);
+  border-top-width: 4px;
+  border-radius: 10px;
+  background: var(--surface2);
+}
+.mapCardSide.shadow {
+  border-top-color: var(--bad);
+}
+.mapCardSide.fp {
+  border-top-color: var(--ok);
+}
+.mapCardSide h4 {
+  margin: 2px 0 8px;
+}
+.mapNoted {
+  padding: 0;
+  list-style: none;
+}
+.mapNoted li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--line);
+}
+.mapNoted li > :not(.btn) {
+  grid-column: 1;
+}
+.mapNoted li > .btn {
+  grid-area: 1 / 2 / span 2;
+}
+.mapNoted .mapHint {
+  font-size: 0.85em;
+}
+.mapAdd select {
+  flex: 1 1 12em;
+  min-height: 44px;
+  font: inherit;
+}
+.mapAdd label {
+  flex: 1 0 100%;
+  font-weight: 600;
+}

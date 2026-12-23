@@ -1,0 +1,40 @@
+/* the illustrations of art/: a row of small figures with their names */
+.artRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin: 10px 0;
+}
+.art {
+  margin: 0;
+  width: 84px;
+  text-align: center;
+  align-self: flex-start;
+}
+.art svg {
+  display: block;
+  width: 64px;
+  height: auto;
+  margin: 0 auto 4px;
+}
+.art figcaption {
+  overflow-wrap: normal;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.art.wide {
+  width: min(250px, 100%);
+}
+.art.wide svg {
+  width: 100%;
+}
+.prompt .art figcaption {
+  color: inherit;
+}
+.artIcon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}

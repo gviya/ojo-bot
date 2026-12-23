@@ -1,0 +1,197 @@
+/* what comes next (ui/next-step.js): the card under the bot's last action, with the player's turn on it. It is raised like
+   a question of the bot's, but it speaks in the page's own voice; the dice drawn on it tell the two sides apart */
+.nextStep {
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 20px 24px 18px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.nextStep h3 {
+  font-family: var(--font-voice);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+.nextStep h4 {
+  font-size: 0.95rem;
+  font-weight: 650;
+  margin: 18px 0 8px;
+}
+.nextStep p {
+  max-width: 68ch;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.nextStep .phasebar {
+  margin: 18px 0 0;
+}
+.nextStep .phasebar .btn.ghost {
+  margin-left: auto;
+}
+/* both sides' unused dice, one square each: whoever has fewer may pass */
+.turnDice {
+  max-width: 520px;
+  margin: 14px 0 0;
+}
+.turnDice .row > span:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.turnDice .row > b {
+  width: 124px;
+  text-align: center;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.miniDice {
+  order: 2;
+  display: inline-flex;
+  gap: 4px;
+}
+.miniDice i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--side-fp);
+  box-shadow: inset -1px -2px 0 rgb(0 0 0 / 18%);
+}
+.miniDice.shadow i {
+  background: var(--side-shadow);
+}
+/* the dice the player acts with: one button for each result, the chosen one filled */
+.dicePick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fpDie {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+.fpDie[aria-pressed="true"] {
+  border-color: var(--side-fp);
+  box-shadow: inset 0 0 0 2px var(--side-fp);
+}
+.fpDie .artIcon,
+.fpDice .artIcon {
+  width: 28px;
+  height: 28px;
+}
+.fpDice {
+  max-width: 520px;
+}
+.fpDice .row > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nextStep .dieAllows {
+  margin: 12px 0 0;
+}
+.nextStep .diceTell {
+  margin: 8px 0 0;
+}
+/* what the player has done: one press for each kind of action */
+.deedBar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+  gap: 8px;
+}
+.deedBar .btn {
+  min-height: 48px;
+}
+/* a region to choose and the button that goes there */
+.placePick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 12px 0;
+}
+.placePick label {
+  flex: 1 0 100%;
+  font-weight: 550;
+}
+.placePick select {
+  flex: 0 1 320px;
+  min-width: 0;
+  margin: 0;
+}
+/* the bot's Hunt for the last move of the Fellowship */
+.search {
+  margin-top: 18px;
+  padding: 4px 18px 10px;
+  border-radius: var(--r-lg);
+  background: var(--surface2);
+}
+.search h4 {
+  margin-top: 12px;
+}
+.search .tracker {
+  max-width: 460px;
+  margin: 0 0 10px;
+}
+.search .mapDo {
+  margin: 0 0 10px;
+}
+.rolls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 3px;
+  vertical-align: middle;
+}
+.rolls b {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line2);
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.rolls b.hit {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+/* what the bot has done in a phase, a line for each thing */
+.didList {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.didList li {
+  margin: 4px 0;
+}
+@media (width <= 600px) {
+  .nextStep {
+    padding: 18px 18px 16px;
+  }
+  .nextStep .phasebar .btn {
+    flex: 1 1 100%;
+  }
+  .deedBar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .deedBar .btn {
+    padding-inline: 10px;
+  }
+  .search {
+    padding-inline: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .miniDice i,
+  .rolls b.hit {
+    forced-color-adjust: none;
+  }
+}

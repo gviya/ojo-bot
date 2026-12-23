@@ -1,0 +1,39 @@
+/* the difficulty levels: the choice and the note under the questions it changes */
+.levels {
+  border: 0;
+  padding: 0;
+  margin: 18px 0;
+  min-width: 0;
+}
+.levels legend {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 650;
+  padding: 0;
+  margin-bottom: 4px;
+}
+/* the levels go two by two, from the kindest to the hardest */
+.levelRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  column-gap: 28px;
+}
+.levels dl {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.levels dt {
+  margin-top: 10px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.levels dd {
+  margin: 3px 0 0;
+  padding-left: 14px;
+}
+.levelNote {
+  padding: 8px 12px;
+  border-left: 4px solid var(--node-ink);
+  font-weight: 600;
+}

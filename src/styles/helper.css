@@ -1,0 +1,29 @@
+/* the step-by-step helper */
+.helper .q {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  max-width: 70ch;
+}
+.helper .notice {
+  margin-bottom: 12px;
+}
+.helper .answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (width <=600px) {
+  .sides {
+    grid-template-columns: 1fr;
+  }
+}
+.sideValue {
+  margin: 10px 0 0;
+}

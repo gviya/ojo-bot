@@ -1,0 +1,169 @@
+/* colour, shape and type tokens: light (mist over stone), then dark (obsidian and embers) by system preference, then dark
+   by choice (the toggle wins). The page stays quiet and takes its colour from two things only: the map and the Eye. The bot's
+   orders speak from a card of obsidian in both themes (--voice).
+   test/contrast.js checks the text tokens at 7:1 and the border, focus and node-stroke tokens at 3:1 on their backgrounds. */
+:root {
+  color-scheme: light;
+
+  --bg: #e6e8eb;
+  --glow: #eceae6;
+  --surface: #f8f9fa;
+  --surface2: #eef0f3;
+  --ink: #14171c;
+  --muted: #444a54;
+  --line: #d6dae0;
+  --line2: #737a86;
+  --accent: #7c250a;
+  --accent-ink: #fff;
+  --gold: #7a5a0e;
+  --focus: #1f5c8a;
+  --ok: #1f4a1f;
+  --warn: #5a3805;
+  --bad: #7c1f12;
+  --nS: #dcebd3;
+  --nSs: #4f7a33;
+  --nA: #f6dccf;
+  --nAs: #b04a2c;
+  --nD: #f6ebc4;
+  --nDs: #8e6f16;
+  --nd: #d7e6ef;
+  --nds: #3f6f8c;
+  --nJ: #e7e6e2;
+  --nJs: #6b675f;
+  --nP: #e7dcec;
+  --nPs: #8a5e96;
+  --nT: #f7e1c4;
+  --nTs: #9a6812;
+  --node-ink: #1a1512;
+  --visited: rgb(26 21 18 / 18%);
+  --voice: #18161b;
+  --voice2: #2b1610;
+  --voice-ink: #f6f0e7;
+  --voice-muted: #d3cabe;
+  --voice-accent: #ffb36b;
+  --side-fp: #2f5f98;
+  --side-shadow: #b23a12;
+  --shadow: 0 1px 2px rgb(20 23 28 / 6%), 0 10px 30px -14px rgb(20 23 28 / 22%);
+  --shadow-pop:
+    0 2px 6px rgb(20 23 28 / 10%), 0 24px 60px -18px rgb(20 23 28 / 38%);
+  --shadow-voice:
+    0 2px 4px rgb(24 12 6 / 18%), 0 26px 50px -20px rgb(120 40 8 / 55%);
+  --bar: rgb(248 249 250 / 78%);
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-body:
+    "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "SF Pro Text", Roboto, "Noto Sans", "Helvetica Neue",
+    Arial, sans-serif;
+  --font-display:
+    "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "SF Pro Display", Roboto, "Noto Sans", "Helvetica Neue",
+    Arial, sans-serif;
+  --font-voice:
+    "Sitka Heading", "Sitka Text", "Iowan Old Style", "Palatino Linotype",
+    Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+  --font-map:
+    "Sitka Small", "Sitka Text", "Palatino Linotype", Palatino, "Book Antiqua",
+    "Iowan Old Style", "Noto Serif", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #111317;
+    --glow: #1d1410;
+    --surface: #1a1c21;
+    --surface2: #23262c;
+    --ink: #f2efea;
+    --muted: #bdb8b0;
+    --line: #30333a;
+    --line2: #858996;
+    --accent: #ff9e5e;
+    --accent-ink: #1c0b03;
+    --gold: #e3b24e;
+    --focus: #8fbbe8;
+    --ok: #93c98a;
+    --warn: #ecb45a;
+    --bad: #ff9f8c;
+    --nS: #213326;
+    --nSs: #7fb069;
+    --nA: #3a1d16;
+    --nAs: #e07a5a;
+    --nD: #3a3115;
+    --nDs: #d6b452;
+    --nd: #1b2e3a;
+    --nds: #79a6c8;
+    --nJ: #2a2a2d;
+    --nJs: #9a958c;
+    --nP: #33243a;
+    --nPs: #b58bc4;
+    --nT: #3d2a14;
+    --nTs: #e0a040;
+    --node-ink: #f5efe6;
+    --visited: rgb(0 0 0 / 40%);
+    --voice: #1f1a1c;
+    --voice2: #3b1a0f;
+    --voice-ink: #f8f2e9;
+    --voice-muted: #d6ccbf;
+    --voice-accent: #ffb36b;
+    --side-fp: #8db7e8;
+    --side-shadow: #ff8a4c;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -14px rgb(0 0 0 / 70%);
+    --shadow-pop:
+      0 2px 8px rgb(0 0 0 / 50%), 0 28px 70px -20px rgb(0 0 0 / 85%);
+    --shadow-voice:
+      0 0 0 1px rgb(255 140 70 / 22%), 0 26px 60px -22px rgb(255 100 30 / 38%);
+    --bar: rgb(26 28 33 / 78%);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #111317;
+  --glow: #1d1410;
+  --surface: #1a1c21;
+  --surface2: #23262c;
+  --ink: #f2efea;
+  --muted: #bdb8b0;
+  --line: #30333a;
+  --line2: #858996;
+  --accent: #ff9e5e;
+  --accent-ink: #1c0b03;
+  --gold: #e3b24e;
+  --focus: #8fbbe8;
+  --ok: #93c98a;
+  --warn: #ecb45a;
+  --bad: #ff9f8c;
+  --nS: #213326;
+  --nSs: #7fb069;
+  --nA: #3a1d16;
+  --nAs: #e07a5a;
+  --nD: #3a3115;
+  --nDs: #d6b452;
+  --nd: #1b2e3a;
+  --nds: #79a6c8;
+  --nJ: #2a2a2d;
+  --nJs: #9a958c;
+  --nP: #33243a;
+  --nPs: #b58bc4;
+  --nT: #3d2a14;
+  --nTs: #e0a040;
+  --node-ink: #f5efe6;
+  --visited: rgb(0 0 0 / 40%);
+  --voice: #1f1a1c;
+  --voice2: #3b1a0f;
+  --voice-ink: #f8f2e9;
+  --voice-muted: #d6ccbf;
+  --voice-accent: #ffb36b;
+  --side-fp: #8db7e8;
+  --side-shadow: #ff8a4c;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -14px rgb(0 0 0 / 70%);
+  --shadow-pop: 0 2px 8px rgb(0 0 0 / 50%), 0 28px 70px -20px rgb(0 0 0 / 85%);
+  --shadow-voice:
+    0 0 0 1px rgb(255 140 70 / 22%), 0 26px 60px -22px rgb(255 100 30 / 38%);
+  --bar: rgb(26 28 33 / 78%);
+}

@@ -1,0 +1,85 @@
+/* the game screen's grid and panels */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 356px;
+  gap: 20px;
+  padding-top: 8px;
+}
+.grid main > section + section {
+  margin-top: 16px;
+}
+/* a column is never wider than the screen, whatever is in it: a drop-down list is as wide as its longest option */
+@media (width <=900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.toprow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 8px;
+}
+.toprow > section:only-child {
+  grid-column: 1/-1;
+}
+/* one column: the walkthrough comes first, then the dice and cards panels that share the top row on a wide screen */
+@media (width <=900px) {
+  .toprow {
+    grid-template-columns: minmax(0, 1fr);
+    order: 1;
+  }
+  #app {
+    display: flex;
+    flex-direction: column;
+  }
+  footer.notice {
+    order: 2;
+  }
+}
+.toprow + .grid {
+  padding-top: 20px;
+}
+.grid.nowalk {
+  grid-template-columns: minmax(0, 1fr);
+}
+.grid.nowalk .side {
+  flex-flow: row wrap;
+  align-items: flex-start;
+}
+.grid.nowalk .side > section {
+  flex: 1 1 300px;
+  max-width: 520px;
+}
+/* a panel is a plain sheet on the page: no frame of its own, only a hairline edge; the step in front of the player is the
+   one thing raised above it (styles/prompt.css) */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px 20px;
+}
+/* a panel's title: plain words, the count beside it in the quiet colour */
+.panel h2.ph {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.panel h2.ph .r {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 450;
+  color: var(--muted);
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

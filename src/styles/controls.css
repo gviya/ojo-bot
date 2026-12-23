@@ -1,0 +1,214 @@
+/* buttons, focus, the skip link and touch-sized form controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  /* a finger at the game table */
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 550;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    transform 0.1s var(--ease);
+}
+.btn:hover {
+  border-color: var(--line2);
+}
+.btn:not(.primary, .key, :disabled):hover {
+  background: var(--surface2);
+}
+.btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+*:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 12px 18px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  z-index: 70;
+}
+.skip:focus {
+  left: 16px;
+}
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 3px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+/* a yes-or-no setting reads as a switch: the board tracker, the New game options and the settings. It stays a
+   checkbox for every assistive technology; forced colours get the system's own checkbox back. */
+.tracker input[type="checkbox"],
+.setup .opt input[type="checkbox"],
+.switch {
+  appearance: none;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: var(--surface2);
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+.tracker input[type="checkbox"]::before,
+.setup .opt input[type="checkbox"]::before,
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--line2);
+  transition:
+    transform 0.18s var(--ease),
+    background-color 0.18s var(--ease);
+}
+.tracker input[type="checkbox"]:checked,
+.setup .opt input[type="checkbox"]:checked,
+.switch:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.tracker input[type="checkbox"]:checked::before,
+.setup .opt input[type="checkbox"]:checked::before,
+.switch:checked::before {
+  background: var(--accent-ink);
+  transform: translateX(18px);
+}
+.tracker input[type="checkbox"]:disabled,
+.setup .opt input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .tracker input[type="checkbox"],
+  .setup .opt input[type="checkbox"],
+  .switch {
+    appearance: auto;
+    width: 22px;
+    height: 22px;
+  }
+  .tracker input[type="checkbox"]::before,
+  .setup .opt input[type="checkbox"]::before,
+  .switch::before {
+    content: none;
+  }
+}
+select {
+  min-height: 44px;
+}
+input[type="file"] {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+/* the browser's own button inside the file field, drawn like the app's */
+input[type="file"]::file-selector-button {
+  min-height: 38px;
+  margin-right: 10px;
+  padding: 6px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.filebtn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  white-space: normal;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+#newGameBtn {
+  color: var(--accent);
+}
+.askctl {
+  min-height: 44px;
+  min-width: 180px;
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-sm);
+  background: var(--surface2);
+  color: var(--ink);
+  margin-top: 4px;
+}
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 650;
+}
+.btn.primary:hover {
+  filter: brightness(1.08);
+}
+/* the one tool the game keeps coming back to: the map */
+.btn.key {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+  font-weight: 650;
+}
+.btn.key:hover {
+  filter: brightness(1.15);
+}
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn.small {
+  padding: 4px 14px;
+  font-size: 0.84rem;
+}
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.btn.yes,
+.btn.no {
+  position: relative;
+}
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+select,
+input {
+  font-variant-numeric: lining-nums;
+}

@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups: # one pull request each, since every one runs the whole workflow
+      stylelint: # the standard config names the stylelint major it needs, so the two go up together
+        patterns:
+          - "stylelint*"
+      tools:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "stylelint*"
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

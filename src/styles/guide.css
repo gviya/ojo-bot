@@ -1,0 +1,38 @@
+/* the Guide window (modals/guide.js): the board game's rules in short */
+.guideIndex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 16px;
+}
+.guideSection {
+  max-width: 75ch;
+  margin: 0 0 22px;
+}
+.guideSection h3 {
+  scroll-margin-top: 12px;
+}
+.guideSection li {
+  margin: 0 0 6px;
+}
+.guideTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 10px;
+}
+.guideTable th,
+.guideTable td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+.guideTable thead th {
+  font-weight: 600;
+}
+.guideTable tbody th {
+  font-weight: 400;
+}
+.guideTable .artRow {
+  margin: 0;
+}

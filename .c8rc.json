@@ -1,0 +1,9 @@
+{
+  "src": ["src"],
+  "all": true,
+  "exclude": ["test", "scripts", "build.js"],
+  "lines": 94,
+  "statements": 94,
+  "functions": 93,
+  "branches": 92
+}

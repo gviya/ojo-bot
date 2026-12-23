@@ -1,0 +1,52 @@
+/* element defaults and the page wrapper */
+* {
+  box-sizing: border-box;
+}
+/* the hidden attribute wins over any display a class sets (a .btn is a flex box) */
+[hidden] {
+  display: none !important;
+}
+html {
+  font-size: 100%; /* the user's own size preference; the system sans reads well at the browser's 16px */
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  /* a faint light from above: mist by day, the glow of Mordor's fires by night. --glow is checked by test/contrast.js,
+     since the header is written on it */
+  background-image: linear-gradient(180deg, var(--glow) 0, var(--bg) 420px);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  padding-block: 0 40px;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px))
+    max(20px, env(safe-area-inset-right, 0px));
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}

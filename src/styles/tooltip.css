@@ -1,0 +1,59 @@
+/* term tooltips */
+#tip {
+  position: fixed;
+  z-index: 60;
+  max-width: 360px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-pop);
+  white-space: pre-line;
+}
+/* an invisible bridge across the gap (ui/constants.js TOOLTIP.GAP) between a term and its tip, above and below, so the
+   pointer can move onto the tip without it closing */
+#tip::before,
+#tip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+#tip::before {
+  top: -8px;
+}
+#tip::after {
+  bottom: -8px;
+}
+.term {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  border-bottom: 1px dotted currentcolor;
+  cursor: help;
+  font-style: italic;
+  border-radius: 2px;
+}
+.prompt:focus {
+  outline: none;
+}
+.prompt:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.flowtext {
+  font-size: 0.85rem;
+  max-width: 80ch;
+}
+.flowtext li {
+  margin: 4px 0;
+}
+#tip b {
+  display: block;
+  font-family: var(--font-display);
+  margin-bottom: 4px;
+}

@@ -1,0 +1,69 @@
+/* motion, touch and screen-reader helpers */
+@media (prefers-reduced-motion: no-preference) {
+  .prompt {
+    animation: pop 0.24s var(--ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .stepper button,
+  .tracker input[type="checkbox"],
+  .tracker input[type="checkbox"]::before,
+  .setup .opt input[type="checkbox"],
+  .setup .opt input[type="checkbox"]::before,
+  .switch,
+  .switch::before {
+    transition: none;
+  }
+}
+/* touch: bigger inline term hit area, no iOS focus-zoom on form controls */
+@media (pointer: coarse) {
+  .term {
+    padding-block: 8px;
+    margin-block: -8px;
+    border-bottom: none;
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
+  }
+  select,
+  input[type="number"],
+  input[type="text"],
+  textarea,
+  .tracker select {
+    font-size: 16px;
+  }
+}
+/* taps act at once (no double-tap zoom delay), a long press on a button selects nothing, and a scrolling region
+   keeps its scroll from chaining into the page behind it */
+.btn,
+.stepper button,
+.die,
+.term,
+summary,
+select {
+  touch-action: manipulation;
+}
+button:not(.term) {
+  user-select: none;
+}
+.modal .body,
+.flowwrap,
+.tabs,
+.trail,
+.log {
+  overscroll-behavior: contain;
+}
+@keyframes pop {
+  from {
+    transform: translateY(6px);
+    opacity: 0.85;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sr {
+  position: absolute;
+  left: -9999px;
+}

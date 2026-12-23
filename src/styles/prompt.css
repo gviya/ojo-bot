@@ -1,0 +1,390 @@
+/* the walkthrough: phase buttons, the prompt card, the idle and result boxes */
+.phasebar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.phasebar .lbl {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-right: 2px;
+}
+/* the step in front of the player: the one card raised off the page. Its tint is the box's kind, as in the diagrams */
+.prompt {
+  position: relative;
+  border-radius: var(--r-xl);
+  padding: 20px 24px 22px;
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+/* the line above a prompt reads as a sentence: which kind of box, on which page, with which die */
+.prompt .eyebrow {
+  font-size: 0.84rem;
+  font-weight: 550;
+  color: inherit;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.prompt .eyebrow .sw {
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid currentcolor;
+  display: inline-block;
+}
+/* what the bot asks or orders is said in the Eye's own voice: the serif */
+.prompt .q {
+  font-family: var(--font-voice);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 14px;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.prompt.k-D {
+  background: var(--nD);
+  border-color: color-mix(in srgb, var(--nDs) 45%, transparent);
+}
+.prompt.k-d {
+  background: var(--nd);
+  border-color: color-mix(in srgb, var(--nds) 45%, transparent);
+}
+.prompt.k-T {
+  background: var(--nT);
+  border-color: color-mix(in srgb, var(--nTs) 45%, transparent);
+}
+.prompt.k-P {
+  background: var(--nP);
+  border-color: color-mix(in srgb, var(--nPs) 45%, transparent);
+}
+.prompt.k-J {
+  background: var(--nJ);
+  border-color: color-mix(in srgb, var(--nJs) 45%, transparent);
+}
+.prompt.k-S {
+  background: var(--nS);
+  border-color: color-mix(in srgb, var(--nSs) 45%, transparent);
+}
+.prompt.k-D,
+.prompt.k-d,
+.prompt.k-T,
+.prompt.k-P,
+.prompt.k-J,
+.prompt.k-S {
+  color: var(--node-ink);
+}
+/* the bot's order: a card of black rock lit by the Eye in its corner, the same in both themes. Inside it the page's
+   colours turn to the card's, so a box, a list or a link it holds stays readable. */
+.prompt.k-A {
+  --ink: var(--voice-ink);
+  --muted: var(--voice-muted);
+  --node-ink: var(--voice-ink);
+  --surface: #26222a;
+  --surface2: #2f2a31;
+  --line: rgb(255 255 255 / 14%);
+  --line2: #9c958c;
+  --accent: var(--voice-accent);
+  --accent-ink: #1c0b03;
+  --focus: #8fbbe8;
+
+  color: var(--voice-ink);
+  background:
+    radial-gradient(
+      90% 120% at 100% 0%,
+      rgb(255 110 30 / 24%),
+      transparent 60%
+    ),
+    linear-gradient(165deg, var(--voice) 35%, var(--voice2));
+  border-color: transparent;
+  box-shadow: var(--shadow-voice);
+  padding-right: 100px;
+}
+.prompt.k-A .q {
+  font-size: 1.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+.prompt.k-A .eyebrow {
+  color: var(--voice-accent);
+}
+.prompt .seal {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px -8px rgb(255 90 20 / 60%);
+}
+.prompt .seal .emblem {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (width <= 600px) {
+  .prompt {
+    padding: 18px 18px 20px;
+  }
+  .prompt.k-A {
+    padding-right: 18px;
+  }
+  .prompt.k-A .q {
+    font-size: 1.42rem;
+  }
+  /* only the first lines make room for it */
+  .prompt .seal {
+    position: static;
+    float: right;
+    width: 46px;
+    height: 46px;
+    margin: -4px -4px 8px 12px;
+    border-radius: 12px;
+  }
+}
+.prompt .bold-note {
+  font-size: 0.82rem;
+  margin: -6px 0 10px;
+  max-width: 75ch;
+}
+.ring-ico {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.prompt .q .ring-ico {
+  width: 1.05em;
+  height: 1.05em;
+}
+.prompt .help {
+  font-size: 0.88rem;
+  margin: -4px 0 12px;
+  max-width: 75ch;
+}
+.prompt ol,
+.prompt ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.prompt ol li,
+.prompt ul li {
+  margin: 3px 0;
+}
+.prompt .answers {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+/* the answers: big capsules; a thin coloured edge tells yes (green) from no (red) at a glance */
+.prompt .answers .btn {
+  min-height: 52px;
+  padding: 10px 24px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line2);
+}
+.prompt:not(.k-A) .answers .btn:not(:disabled):hover {
+  background: var(--surface2);
+}
+.prompt .answers .btn.yes {
+  border-color: var(--ok);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 35%, transparent);
+}
+.prompt .answers .btn.no {
+  border-color: var(--bad);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 35%, transparent);
+}
+/* on the black card the first answer is lit, the others are glass */
+.prompt.k-A .answers .btn {
+  background: rgb(255 255 255 / 8%);
+  color: var(--voice-ink);
+  border-color: rgb(255 255 255 / 26%);
+  box-shadow: none;
+}
+.prompt.k-A .answers .btn:not(:disabled):hover {
+  background: rgb(255 255 255 / 14%);
+}
+.prompt.k-A .answers .btn:first-child {
+  background: var(--voice-ink);
+  color: #1a1512;
+  border-color: var(--voice-ink);
+}
+.prompt.k-A .answers .btn:first-child:not(:disabled):hover {
+  background: #fff;
+}
+/* Windows High Contrast: the swatch keeps its colour, since the colour is the information */
+@media (forced-colors: active) {
+  .prompt .eyebrow .sw {
+    forced-color-adjust: none;
+  }
+}
+.prompt .steps {
+  font-size: 0.88rem;
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+.idle {
+  padding: 16px 18px;
+  border: 1px dashed var(--line2);
+  border-radius: var(--r-lg);
+  color: var(--muted);
+}
+.result {
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  margin-bottom: 14px;
+}
+.result .big {
+  font-family: var(--font-voice);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.idle,
+.result {
+  max-width: 75ch;
+}
+/* the winner, once the tracker shows one */
+.victory {
+  padding: 14px 18px;
+  border: 2px solid var(--gold);
+  border-radius: var(--r-lg);
+  background: var(--surface2);
+  color: var(--ink);
+  margin-bottom: 14px;
+  max-width: 75ch;
+}
+/* how to check a question, and the buttons of the step-by-step helpers */
+.howto {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  max-width: 75ch;
+}
+.howto summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+.howto p {
+  margin: 0 0 8px;
+}
+.howto .orig {
+  font-size: 0.86rem;
+}
+.helpers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+}
+/* A priority list the player resolves: each line with what it means under it. */
+.filters {
+  max-width: 75ch;
+}
+.filters li {
+  margin: 0 0 8px;
+}
+.filters li span {
+  display: block;
+}
+/* the battle picker drawn like the app's other lists */
+.battlePick select {
+  max-width: 100%;
+  font: inherit;
+  padding: 4px 12px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-sm);
+  background: var(--surface2);
+  color: var(--ink);
+}
+/* a battle on the map (ui/battle-panel.js): the two armies face each other across a thin line, whoever attacks first */
+.battleSides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0 0 14px;
+}
+.battleSide {
+  padding: 2px 18px 2px 0;
+}
+.battleSide + .battleSide {
+  padding: 2px 0 2px 18px;
+  border-left: 1px solid var(--line2);
+}
+.battleSide h3 {
+  margin: 0 0 4px;
+  padding-left: 10px;
+  border-left: 4px solid var(--bad);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.battleSide.fp h3 {
+  border-left-color: var(--ok);
+}
+.battleSide p {
+  margin: 0 0 8px;
+}
+.battleSide .tracker {
+  font-size: 1rem;
+}
+.battleSide .tracker .row {
+  border-bottom: none;
+}
+.battlePanel .mapField,
+.battleWays .mapField {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+}
+.battlePanel select,
+.battleWays select,
+.prompt .mapField select {
+  width: 100%;
+  max-width: 34em;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.battleWays {
+  margin: 0 0 14px;
+  max-width: 75ch;
+}
+.battleWays > p {
+  margin: 0 0 6px;
+}
+@media (width <= 600px) {
+  .battleSides {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+  .battleSide,
+  .battleSide + .battleSide {
+    padding: 0;
+    border-left: none;
+  }
+}

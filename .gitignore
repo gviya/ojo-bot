@@ -1,0 +1,5 @@
+node_modules/
+index.html
+test/shot-*.png
+test/smoke.png
+coverage/

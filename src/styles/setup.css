@@ -1,0 +1,132 @@
+/* the New game screen, notices and text areas */
+.setupHero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 4px 22px;
+}
+.setupHero .emblem {
+  width: 116px;
+  height: 116px;
+  border-radius: 30px;
+  box-shadow: 0 22px 50px -18px rgb(200 60 10 / 65%);
+  grid-row: span 2;
+}
+.setupHero h1 {
+  font-family: var(--font-voice);
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 4px;
+}
+.setupHero .sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.setupHero nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (width <= 600px) {
+  .setupHero {
+    gap: 14px 16px;
+    padding-top: 20px;
+  }
+  .setupHero .emblem {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    grid-row: auto;
+  }
+  .setupHero nav {
+    grid-column: 1 / -1;
+  }
+}
+.setup {
+  max-width: 760px;
+  margin: 8px auto 28px;
+  padding: 22px 26px 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+}
+.setup h2 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+.setup .expansion h3 {
+  font-size: 1.1rem;
+  margin: 18px 0 4px;
+}
+/* the options of one way to play, under it and in line with its words */
+.setup .inside {
+  margin: 0 0 6px 38px;
+}
+.setup .inside .opt {
+  border-top: none;
+  padding: 8px 0;
+}
+.setupGo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.setup .opt {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.setup .opt input {
+  margin-top: 2px;
+}
+.setup .opt.dis {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.setup .opt.dis input {
+  cursor: not-allowed;
+}
+.setup .opt b {
+  display: block;
+}
+.setup .opt span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.notice {
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: 75ch;
+  line-height: 1.5;
+}
+.notice p {
+  margin: 0;
+}
+.notice p + p {
+  margin-top: 2.25em;
+}
+footer.notice {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+textarea {
+  width: 100%;
+  min-height: 140px;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--surface2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}

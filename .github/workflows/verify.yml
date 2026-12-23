@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # no later step pushes or fetches
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run coverage # every Node test under c8 (the floor is checked below)
+      - run: npm run build # a bundle that no longer builds fails here (esbuild's platform binary is an optional dependency, so no install script is needed)
+      - run: npm run coverage:check # the floor is in .c8rc.json
+      - name: Fuzz a seed that changes every run # npm test fuzzes seed 1; the seed is printed, so a failure can be rerun locally
+        if: ${{ !cancelled() }} # a step that failed before never skips it
+        run: node test/fuzz.js $((GITHUB_RUN_ID % 2147483648))
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/playwright/cli.js install --with-deps chromium # the Playwright from npm ci installs its Chromium; no package is fetched
+      - run: npm run build
+        id: build
+      - run: npm run smoke # boots the built page in Chromium and plays a turn; fails on any page error
+      - run: npm run a11y # the keyboard, live-region, colour-scheme, scroll-chaining and touch checks the audit left manual
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }} # a smoke failure never hides an accessibility one

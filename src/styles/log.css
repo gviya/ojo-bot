@@ -1,0 +1,33 @@
+/* log: the game's chronicle, each line with its turn in a narrow column of its own */
+.log {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  max-height: 260px;
+  overflow: auto;
+  margin: 0;
+  padding: 4px 14px;
+  background: var(--surface2);
+  border-radius: var(--r-md);
+  list-style: none;
+  color: var(--muted);
+}
+.log li {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.logTurn {
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.log li:last-child {
+  border-bottom: none;
+}
+.log li.c {
+  color: var(--ink);
+  font-weight: 600;
+}

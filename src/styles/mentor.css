@@ -1,0 +1,130 @@
+/* the mentor of the learning game: its panel over the walkthrough */
+.mentor {
+  margin-bottom: 16px;
+  border: 1.5px solid var(--gold);
+}
+.mentor h3 {
+  font-size: 1.3rem;
+  margin: 2px 0 10px;
+}
+.mentor h4 {
+  font-size: 0.95rem;
+  margin: 12px 0 4px;
+}
+.mentor h5 {
+  font-size: 0.95rem;
+  margin: 0 0 4px;
+}
+.mentor p,
+.mentor ol,
+.mentor ul {
+  max-width: 75ch;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.mentor ol,
+.mentor ul {
+  padding-left: 22px;
+}
+.mentor li {
+  margin: 5px 0;
+}
+.mentor .mentorEyebrow {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+.mentorNote {
+  padding: 10px 14px;
+  border-left: 4px solid var(--line2);
+  border-radius: 4px var(--r-sm) var(--r-sm) 4px;
+  background: var(--surface2);
+}
+.mentorNote.why {
+  border-left-color: var(--ok);
+}
+.mentorNote.now {
+  border-left-color: var(--gold);
+}
+.mentorNote.careful {
+  border-left-color: var(--bad);
+}
+.mentorActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.mentorActions .btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+.mentor summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.mentor .option {
+  border-top: 1px solid var(--line);
+}
+.mentor .option summary {
+  gap: 8px;
+  padding: 6px 0;
+}
+.optionDice {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.optionDice .artIcon {
+  width: 24px;
+  height: 24px;
+}
+/* the dice left, over the advice they pay for */
+.mentorDice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  background: var(--surface2);
+  border-radius: var(--r-sm);
+}
+.mentor .mentorDice p,
+.mentor .mentorDice ul,
+.mentor .mentorDice li {
+  margin: 0;
+}
+.mentor .mentorDice ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  list-style: none;
+  padding: 0;
+}
+.mentorDice li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mentor .tracker .row > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mentor .tracker {
+  max-width: 520px;
+  margin: 10px 0;
+}
+.mentorNote.tip {
+  border-left-color: var(--focus);
+}
+.mentor .mentorPage {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+}

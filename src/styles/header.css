@@ -1,0 +1,184 @@
+/* header: the Eye and the name, the state of the game as one strip of chips, and the tools */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  padding-block: 18px 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 4px;
+}
+.brand .emblem {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px -6px rgb(160 50 10 / 55%);
+}
+.brand h1 {
+  font-family: var(--font-voice);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.brand .sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+/* the state of the game: one strip, its chips divided by hairlines */
+.status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.84rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+.chip + .chip {
+  box-shadow: -1px 0 0 var(--line);
+}
+.chip b {
+  font-weight: 650;
+}
+/* a phone's strip keeps to one line: the level, which seldom changes, is in its own window under Tools */
+@media (width <=600px) {
+  .levelChip {
+    display: none;
+  }
+}
+.chip.strat-corruption,
+.chip.strat-military {
+  box-shadow: none;
+  font-weight: 600;
+}
+.chip.strat-corruption {
+  background: var(--nA);
+  color: var(--node-ink);
+}
+.chip.strat-military {
+  background: var(--nD);
+  color: var(--node-ink);
+}
+.chip.strat-corruption + .chip,
+.chip.strat-military + .chip {
+  box-shadow: none;
+}
+.tools {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+/* on a narrow screen the game header's tool buttons fold into one Tools button that opens them as a menu
+   (modals/tools.js), all but the map, which is used in every action; the New game header keeps its one Help button */
+#toolsBtn {
+  display: none;
+}
+@media (width <=600px) {
+  .gameTools [data-modal],
+  #newGameBtn {
+    display: none;
+  }
+  .gameTools [data-modal="map"],
+  #toolsBtn {
+    display: inline-flex;
+  }
+  .gameTools .btn {
+    padding-inline: 14px;
+  }
+}
+/* the tool buttons in three groups: the game, what to look up, the settings */
+.toolGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.toolGroup.look {
+  position: relative;
+}
+/* the Consult menu: a list that drops below its button, over the page */
+.lookMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+.lookMenu[hidden] {
+  display: none;
+}
+.lookMenu .btn {
+  justify-content: flex-start;
+  border-color: transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  text-align: left;
+}
+.lookMenu .btn:hover,
+.lookMenu .btn:focus-visible {
+  background: var(--surface2);
+}
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-right: 1.6px solid currentcolor;
+  border-bottom: 1.6px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+}
+#lookBtn[aria-expanded="true"] .caret {
+  transform: translateY(1px) rotate(225deg);
+}
+/* a line drawing before a button's label, in the button's ink */
+.btnIcon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* on the narrowest screens the three buttons stay in one row without their drawings */
+@media (width <=400px) {
+  .gameTools .btnIcon {
+    display: none;
+  }
+}
+@media (width <=600px) {
+  .toolGroup.look {
+    display: none;
+  }
+  .brand .sub {
+    display: none;
+  }
+}
